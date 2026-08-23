@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block title %}Gradient Generator | NutriDecline{% endblock title %}
+
+{% block main_content %}
+
+<h1>Gradient Generator</h1>
+<p>Enter three numbers between 0 and 255 in the URL to generate a gradient.</p>
+
+{% if valid %}
+
+    <div id="gradient-box" style="background: linear-gradient(to bottom,rgb({{ r }}, {{ g }}, {{ b }}),rgb({{ r2 }}, {{ g2 }}, {{ b2 }}));
+        width: 100%;
+        height: 300px;
+        border-radius: 8px;
+        margin: 20px 0;
+    "></div>
+
+    <table>
+        <tr>
+            <th></th>
+            <th>Top Colour</th>
+            <th>Bottom Colour</th>
+        </tr>
+        <tr>
+            <td>RGB</td>
+            <td>rgb({{ r }}, {{ g }}, {{ b }})</td>
+            <td>rgb({{ r2 }}, {{ g2 }}, {{ b2 }})</td>
+        </tr>
+        <tr>
+            <td>HEX</td>
+            <td>{{ hex1 }}</td>
+            <td>{{ hex2 }}</td>
+        </tr>
+        <tr>
+            <td>Preview</td>
+            <td>
+                <div style="
+                    background-color: rgb({{ r }}, {{ g }}, {{ b }});
+                    width: 60px;
+                    height: 60px;
+                    border-radius: 4px;
+                "></div>
+            </td>
+            <td>
+                <div style="
+                    background-color: rgb({{ r2 }}, {{ g2 }}, {{ b2 }});
+                    width: 60px;
+                    height: 60px;
+                    border-radius: 4px;
+                "></div>
+            </td>
+        </tr>
+    </table>
+
+    <p>Try another: <a href="/255/100/50/">255/100/50</a> or <a href="/0/128/255/">0/128/255</a></p>
+
+{% else %}
+    <p>Please enter three valid numbers between 0 and 255.</p>
+    <p>Example: <a href="/120/40/200/">http://localhost:8000/120/40/200/</a></p>
+{% endif %}
+
+{% endblock main_content %}

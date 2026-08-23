@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Request for Further Information{% endblock title %}
+{% block main_content %}
+    <h1>Request for Further Information</h1>
+    {% if submitted %}
+        <p class="success">
+        Your message was submitted successfully. Thank you.
+        </p>
+    {% else %}
+        <div class="further-info-form">
+        <form action="" method="post" novalidate>
+        <table>
+            {{ form.as_table }}
+            <tr>
+                <td>&nbsp;</td>
+                <td><input type="submit" value="Submit"></td>
+            </tr>
+        </table>
+        {% csrf_token %}
+        </form>
+        </div>
+    {% endif %}
+{% endblock main_content %}

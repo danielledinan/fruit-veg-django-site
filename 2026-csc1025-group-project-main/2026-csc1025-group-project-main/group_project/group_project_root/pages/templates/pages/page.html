@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}
+	{{ title }}
+{% endblock title %}
+
+{% block main_content %}
+
+	{% autoescape off %}
+	<p>{{ content }}</p>
+	{% endautoescape %}
+
+	{%if references %}
+		<section class="references">
+			<h2>References</h2>
+			{% for reference in references%}
+				<p>{{ reference.author }} ({{ reference.year }}). <i>{{ reference.title }}</i>. {{ reference.source }}. <a href="{{ reference.url }}">{{ reference.url }}</a></p>
+			{% endfor %}
+		</section>
+	{% endif %}
+{% endblock main_content %}
+
